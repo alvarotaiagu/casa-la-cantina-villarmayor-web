@@ -52,7 +52,9 @@ class El extends Emisor {
   set innerHTML(h) { this._html = h; } get innerHTML() { return this._html; }
   setAttribute(k, v) { this.attrs[k] = String(v); } getAttribute(k) { return this.attrs[k] ?? null; }
   append(...n) { n.forEach(x => { if (typeof x === 'object') { x.parentElement = this; this.children.push(x); } }); } prepend(...n) { n.forEach(x => { x.parentElement = this; this.children.unshift(x); }); }
-  remove() { if (this.parentElement) this.parentElement.children = this.parentElement.children.filter(c => c !== this); }
+  remove() { if (this.parentElement) this.parentElement.children = this.parentElement.children.filter(c => c !== this); this.quitado = true; }
+  after(...n) { const p = this.parentElement; if (p) { const i = p.children.indexOf(this); n.forEach((x, k) => { x.parentElement = p; p.children.splice(i + 1 + k, 0, x); }); } else this.despues = n; }
+  replaceChildren(...n) { this.children = []; this.append(...n); }
   querySelector(sel) { if (sel === 'canvas') return this.todos().find(e => e.tagName === 'CANVAS') || null; return (this.consultas[sel] ||= Object.assign(new El('div'), { sel })); }
   querySelectorAll(sel) { if (sel === '[data-parada]') return (this.consultas[sel] ||= [0, 1, 2].map(i => Object.assign(new El('button'), { dataset: { parada: String(i) } }))); return []; }
   todos() { return this.children.flatMap(c => [c, ...c.todos()]); }
@@ -110,7 +112,7 @@ for (const k of ['cubo', 'anexo', 'alero', 'cumbrera', 'altillo', 'explanada', '
 
 /* ================================================================== */
 const { crearEscena, PARADAS } = await import(pathToFileURL(path.join(R, 'js/dentro/escena.js')).href);
-for (const [nombre, tam, movil] of [['1200 × 675', [1200, 675], false], ['1280 × 720', [1280, 720], false], ['390 × 488, móvil (4:5)', [390, 488], true]]) {
+for (const [nombre, tam, movil] of [['1200 × 675', [1200, 675], false], ['1280 × 720', [1280, 720], false], ['390 × 488, móvil (4:5)', [390, 488], true], ['339 × 424, iPhone SE (375 de pantalla)', [339, 424], true]]) {
   titulo(`2 · toques, ${nombre}`);
   TAM = tam;
   const lienzo = new El('div'), rot = new El('div');
@@ -134,9 +136,29 @@ for (const [nombre, tam, movil] of [['1200 × 675', [1200, 675], false], ['1280 
   for (const n of [1, 2]) {
     E.ir(n); fotogramas();
     const par = PARADAS[n];
+    const compacto = TAM[0] < 560;
+    if (compacto) {
+      // en el móvil: números que no se pisan ni se salen, la leyenda con un botón por estancia, y la casa llenando el lienzo
+      const vis = rot.children.filter(c => c.classList.contains('cd-visible')).map(c => { const m = /translate3d\(([-\d.]+)px, ([-\d.]+)px/.exec(c.style.transform || ''); return { id: c.dataset.estancia, t: c.textContent, x: m ? +m[1] : NaN, y: m ? +m[2] : NaN }; });
+      const pisan = [];
+      for (let a = 0; a < vis.length; a++) for (let b = a + 1; b < vis.length; b++) if (Math.abs(vis[a].x - vis[b].x) < 34 && Math.abs(vis[a].y - vis[b].y) < 34) pisan.push(`${vis[a].id}/${vis[b].id}`);
+      ok(!pisan.length, `${par.nombre}: los números no se pisan` + (pisan.length ? ': ' + pisan.join(', ') : ` (${vis.length} a la vista)`));
+      ok(vis.every(v => v.x >= 17 && v.x <= TAM[0] - 17 && v.y >= 17 && v.y <= TAM[1] - 17), `${par.nombre}: los números caben en el lienzo`);
+      ok(vis.every(v => /^\d+$/.test(v.t)), `${par.nombre}: los rótulos son números (${vis.map(v => v.t).join(' ')})`);
+      const ley = (lienzo.despues || [])[0], chips = ley ? ley.children.map(li => li.children[0]) : [];
+      ok(ley && ley.classList.contains('cd-con') && chips.length === par.ver.length, `${par.nombre}: la leyenda tiene ${chips.length} de ${par.ver.length} estancias`);
+      for (const c of chips) { abiertas.length = 0; c.click(); const e = D.estancias.find(x => x.id === c.dataset.estancia); ok(abiertas[0] === e.foto, `${par.nombre}: en la leyenda, ${c.dataset.estancia} abre sus fotos`); }
+      // la casa llena el lienzo: el cubo ocupa al menos el 70 % del ancho
+      const k = D.medidas.cubo, xs = [];
+      for (const X of [k.x0, k.x1]) for (const Z of [k.z0, k.z1]) { const v = new (E.M.raiz.position.constructor)(X, 0, Z).project(E.camara); xs.push((v.x + 1) / 2 * TAM[0]); }
+      const anchoCasa = Math.max(...xs) - Math.min(...xs);
+      ok(anchoCasa >= .7 * TAM[0] * (n === 2 ? .55 : 1), `${par.nombre}: la casa llena el lienzo (${(100 * anchoCasa / TAM[0]).toFixed(0)} % del ancho)`);
+    }
     for (const id of par.ver) {
       const e = D.estancias.find(x => x.id === id);
       const [x, y, z] = E.proyectar(id);
+      // en el móvil la explanada queda fuera del encuadre (se llega por la leyenda)
+      if (compacto && id === 'fuera') continue;
       const dentro = x > 4 && x < TAM[0] - 4 && y > 4 && y < TAM[1] - 4 && z < 1;
       ok(dentro, `${par.nombre}: ${id} cae en pantalla (${x.toFixed(0)}, ${y.toFixed(0)})`);
       abiertas.length = 0; tocar(x, y);
@@ -167,6 +189,7 @@ for (const [nombre, tam, movil] of [['1200 × 675', [1200, 675], false], ['1280 
   ok(globalThis.__pintados === n0 && !raf.length, 'en reposo no pinta');
   ok([...E.camara.position.toArray()].every(Number.isFinite), 'la cámara sin NaN');
   E.desmontar();
+  if (lienzo.despues) ok(lienzo.despues[0].quitado, 'al desmontar se quita la leyenda');
 }
 
 /* ================================================================== */

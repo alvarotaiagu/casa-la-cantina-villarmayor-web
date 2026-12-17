@@ -41,6 +41,21 @@
 .cd-rotulo:active { transform: none; }
 .cd-rotulo[data-estancia="fuera"] { background: rgb(36 39 44 / .7); font-weight: 500; }
 
+/* lienzo estrecho (móvil): el rótulo es un número sobre la estancia y el nombre va en la leyenda de debajo */
+.cd-compacto .cd-rotulo { display: grid; place-items: center; width: 34px; min-height: 0; height: 34px; padding: 0; border-radius: 50%;
+  background: var(--cantina-osc); color: #fff; font: 800 .95rem/1 var(--f-nombre); box-shadow: 0 0 0 2px rgb(255 255 255 / .85), 0 2px 8px rgb(0 0 0 / .3); }
+.cd-compacto .cd-rotulo[data-estancia="fuera"] { background: var(--pizarra); font-weight: 800; }
+.cd-leyenda { display: none; flex-wrap: wrap; gap: .4rem; padding-top: .7rem; margin: 0; list-style: none; }
+.cd-leyenda.cd-con { display: flex; }
+.cd-chip {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .2rem .75rem .2rem .3rem; border: 0; border-radius: 999px;
+  background: var(--fondo-2); color: var(--texto); box-shadow: inset 0 0 0 1px var(--borde); font: 600 .88rem/1.1 var(--f-texto); cursor: pointer; white-space: nowrap;
+}
+.cd-chip b { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--cantina-osc); color: #fff; font: 800 .85rem/1 var(--f-nombre); }
+.cd-chip[data-estancia="fuera"] b { background: var(--pizarra); }
+.cd-chip:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+@media (hover: hover) { .cd-chip:hover { box-shadow: inset 0 0 0 2px var(--cantina-osc); } }
+
 .cd-fps { position: absolute; z-index: 6; bottom: 8px; right: 8px; padding: .2rem .45rem; background: rgb(0 0 0 / .6); color: #9f9; font: 12px/1.2 ui-monospace, monospace; }
 
 /* la barra: las tres paradas y la pista */
@@ -50,8 +65,9 @@
   min-height: 44px; padding: .55rem 1rem; border: 0; border-radius: var(--radio); background: transparent; color: inherit; cursor: pointer;
   font: 600 .92rem/1 var(--f-texto); transition: background-color .2s, color .2s;
 }
-.cd-paradas button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 9%, transparent); }
-.cd-paradas button[aria-pressed="true"] { background: var(--cantina-osc); color: #fff; }
+/* el hover solo con ratón (en el móvil se queda pegado tras tocar) y nunca por encima del pulsado */
+@media (hover: hover) { .cd-paradas button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 9%, transparent); } }
+.cd-paradas button[aria-pressed="true"], .cd-paradas button[aria-pressed="true"]:hover:not(:disabled) { background: var(--cantina-osc); color: #fff; }
 .cd-paradas button:disabled { opacity: .55; cursor: default; }
 .cd-pista { flex: 1 1 18rem; color: var(--texto-suave); font-size: .92rem; }
 

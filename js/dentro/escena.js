@@ -18,10 +18,13 @@ import * as THREE from '../vendor/three.module.min.js';
 import { construir } from './modelo.js';
 
 export const PARADAS = [
-  { id: 'cerrada', nombre: 'Cerrada', elev: 24, dist: 1, remate: 0, tapa: 0, altillo: 0, corte: 99, anexo: 0, mira: 1.3, ver: [] },
-  { id: 'altillo', nombre: 'Altillo', elev: 33, dist: 1, remate: .9, tapa: 5.2, altillo: 0, corte: 99, anexo: 0, mira: 2.4, ver: ['altillo', 'fuera'] },
-  { id: 'baja', nombre: 'Planta baja', elev: 55, dist: 1.06, remate: .9, tapa: 10, altillo: 6.8, corte: 1.15, anexo: 1, mira: .8, ver: ['salon', 'cocina', 'dormitorio', 'banos', 'aseo', 'fuera'] },
+  { id: 'cerrada', nombre: 'Cerrada', elev: 24, dist: 1, remate: 0, tapa: 0, altillo: 0, corte: 99, anexo: 0, mira: 1.3, alto: 4.6, norte: -5, ver: [] },
+  { id: 'altillo', nombre: 'Altillo', elev: 33, dist: 1, remate: .9, tapa: 5.2, altillo: 0, corte: 99, anexo: 0, mira: 2.4, alto: 3.4, norte: -.3, ver: ['altillo', 'fuera'] },
+  { id: 'baja', nombre: 'Planta baja', elev: 55, dist: 1.06, remate: .9, tapa: 10, altillo: 6.8, corte: 1.15, anexo: 1, mira: .8, alto: 1.3, norte: -5, ver: ['salon', 'cocina', 'dormitorio', 'banos', 'aseo', 'fuera'] },
 ];
+/* Por debajo de este ancho de lienzo (el móvil) la cámara encuadra solo la casa (no la explanada): llena el lienzo
+   y la tapa levantada sale por arriba; cada rótulo es un número y los nombres van en la leyenda de debajo. */
+const ANCHO_COMPACTO = 560;
 const RAD = Math.PI / 180;
 const lerp = (a, b, t) => a + (b - a) * t;
 const suave = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -90,6 +93,7 @@ export function crearEscena({ lienzo, rotulosEl, D, movil, ligera, reducido, on 
     estado.corte = lerp(Math.min(desde.corte, 4), Math.min(hacia.corte, 4), p);
     estado.anexo = lerp(desde.anexo, hacia.anexo, p);
     estado.elev = lerp(desde.elev, hacia.elev, p); estado.dist = lerp(desde.dist, hacia.dist, p); estado.mira = lerp(desde.mira, hacia.mira, p);
+    estado.alto = lerp(desde.alto, hacia.alto, p); estado.norte = lerp(desde.norte, hacia.norte, p);
     M.remate.position.y = D.medidas.cumbrera + estado.remate;
     M.tapa.position.y = D.medidas.alero + estado.tapa;
     M.tapa.rotation.x = Math.sin(Math.min(1, estado.tapa / 3) * Math.PI) * .05;   // se mece un poco al subir, como una tapa de verdad
@@ -100,9 +104,29 @@ export function crearEscena({ lienzo, rotulosEl, D, movil, ligera, reducido, on 
     for (const c of tapas) { c.t.visible = corte < c.y1 - .01 && corte > c.y0; c.t.position.y = corte; }
   }
 
+  const esquinas = Array.from({ length: 8 }, () => new THREE.Vector3());
   function camaraEn() {
     const W = lienzo.clientWidth || 1, H = lienzo.clientHeight || 1, asp = W / H;
     camara.aspect = asp;
+    if (W < ANCHO_COMPACTO) {
+      // la caja de lo que se mira en esta parada (el cubo, el anexo si toca, del suelo al alto de la parada),
+      // y la distancia que la deja al 92 % de ancho y al 84 % de alto (arriba va el aviso «Esquema orientativo»)
+      const k = D.medidas.cubo, x0 = k.x0 - .3, x1 = k.x1 + .3, z0 = estado.norte, z1 = k.z1 + .3, y0 = 0, y1 = estado.alto;
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2, e = estado.elev * RAD, a = az * RAD;
+      let d = 22;
+      for (let n = 0; n < 5; n++) {
+        camara.position.set(cx + Math.sin(a) * Math.cos(e) * d, cy + Math.sin(e) * d, cz - Math.cos(a) * Math.cos(e) * d);
+        camara.lookAt(cx, cy, cz); camara.updateProjectionMatrix(); camara.updateMatrixWorld();
+        let m = 0, q = 0;
+        for (const X of [x0, x1]) for (const Y of [y0, y1]) for (const Z of [z0, z1]) {
+          const v = esquinas[q++].set(X, Y, Z).project(camara);
+          m = Math.max(m, Math.abs(v.x) / .92, Math.abs(v.y) / .84);
+        }
+        if (!(m > 0) || Math.abs(m - 1) < .01) break;
+        d *= m;
+      }
+      return;
+    }
     // en el móvil (4:5) se aleja para que quepan la casa y la explanada a lo ancho
     const base = 25 * Math.max(1, 1.25 / asp);
     const d = base * estado.dist, e = estado.elev * RAD, a = az * RAD;
@@ -124,6 +148,52 @@ export function crearEscena({ lienzo, rotulosEl, D, movil, ligera, reducido, on 
     const y = e.planta === 'altillo' ? D.medidas.altillo + .9 : e.planta === 'fuera' ? D.medidas.explanada + 1.2 : 1.1;
     return { e, b, x: (x0 + x1) / 2, y, z: (z0 + z1) / 2 };
   });
+  const leyenda = document.createElement('ul');
+  leyenda.className = 'cd-leyenda';
+  leyenda.setAttribute('aria-label', 'Estancias');
+  lienzo.after(leyenda);
+  let firmaLeyenda = '';
+  function ponerLeyenda(compacto) {
+    const par = PARADAS[i], firma = compacto + ':' + i;
+    if (firma === firmaLeyenda) return;
+    firmaLeyenda = firma;
+    rotulosEl.classList.toggle('cd-compacto', compacto);
+    for (const r of rot) {
+      const n = par.ver.indexOf(r.e.id);
+      r.b.textContent = compacto && n >= 0 ? String(n + 1) : r.e.nombre;
+      r.caja = null;
+    }
+    const ver = compacto ? par.ver.map(id => rot.find(r => r.e.id === id)).filter(Boolean) : [];
+    leyenda.classList.toggle('cd-con', ver.length > 0);
+    leyenda.replaceChildren(...ver.map((r, n) => {
+      const li = document.createElement('li'), c = document.createElement('button');
+      c.type = 'button'; c.className = 'cd-chip'; c.dataset.estancia = r.e.id;
+      c.innerHTML = `<b aria-hidden="true">${n + 1}</b>`; c.append(r.e.nombre);
+      c.setAttribute('aria-label', `${r.e.nombre}: ver sus fotos`);
+      c.addEventListener('click', () => abrir(r.e, c));
+      li.append(c); return li;
+    }));
+  }
+  /** aparta los rótulos que se pisan (unas pasadas, empujando por el eje que menos hay que mover) y los deja dentro */
+  function separar(vis, W, H) {
+    for (const r of vis) if (!r.caja) { const w = r.b.offsetWidth, h = r.b.offsetHeight; r.caja = w > 0 && h > 0 ? [w, h] : [34, 34]; }
+    for (let pasada = 0; pasada < 10; pasada++) {
+      let movido = false;
+      for (let a = 0; a < vis.length; a++) for (let b = a + 1; b < vis.length; b++) {
+        const A = vis[a], B = vis[b];
+        const sx = (A.caja[0] + B.caja[0]) / 2 + 6 - Math.abs(A.px - B.px), sy = (A.caja[1] + B.caja[1]) / 2 + 6 - Math.abs(A.py - B.py);
+        if (sx <= 0 || sy <= 0) continue;
+        movido = true;
+        if (sx < sy) { const d = (A.px <= B.px ? -1 : 1) * sx / 2; A.px += d; B.px -= d; }
+        else { const d = (A.py <= B.py ? -1 : 1) * sy / 2; A.py += d; B.py -= d; }
+      }
+      for (const r of vis) {
+        r.px = Math.min(Math.max(r.px, r.caja[0] / 2 + 4), W - r.caja[0] / 2 - 4);
+        r.py = Math.min(Math.max(r.py, r.caja[1] / 2 + 4), H - r.caja[1] / 2 - 4);
+      }
+      if (!movido) break;
+    }
+  }
   const v3 = new THREE.Vector3();
   function proyectar(x, y, z) {
     v3.set(x, y, z).project(camara);
@@ -132,6 +202,23 @@ export function crearEscena({ lienzo, rotulosEl, D, movil, ligera, reducido, on 
   }
   function colocarRotulos() {
     const par = PARADAS[i], quieta = t >= 1, W = lienzo.clientWidth, H = lienzo.clientHeight, usados = [];
+    const compacto = W < ANCHO_COMPACTO;
+    ponerLeyenda(compacto);
+    if (compacto) {
+      const vis = [];
+      for (const r of rot) {
+        const y = r.y + (r.e.planta === 'altillo' ? estado.altillo : 0);
+        const [px, py, pz] = proyectar(r.x, y, r.z);
+        const ver = quieta && par.ver.includes(r.e.id) && pz < 1 && px > 0 && px < W && py > 0 && py < H;
+        r.b.classList.toggle('cd-visible', ver);
+        r.b.tabIndex = ver ? 0 : -1;
+        r.b.setAttribute('aria-hidden', String(!ver));
+        if (ver) { r.px = px; r.py = py; vis.push(r); }
+      }
+      separar(vis, W, H);
+      for (const r of vis) r.b.style.transform = `translate3d(${r.px.toFixed(1)}px, ${r.py.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      return;
+    }
     for (const r of rot) {
       const y = r.y + (r.e.planta === 'altillo' ? estado.altillo : 0);
       let [px, py, pz] = proyectar(r.x, y, r.z);
@@ -292,7 +379,7 @@ export function crearEscena({ lienzo, rotulosEl, D, movil, ligera, reducido, on 
       vivo = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
       document.removeEventListener('visibilitychange', visib);
       escena.traverse(o => { o.geometry?.dispose(); if (o.material) [].concat(o.material).forEach(m => { m.map?.dispose(); m.dispose(); }); });
-      renderer.dispose(); canvas.remove(); rotulosEl.textContent = '';
+      renderer.dispose(); canvas.remove(); rotulosEl.textContent = ''; leyenda.remove();
     },
   };
 }

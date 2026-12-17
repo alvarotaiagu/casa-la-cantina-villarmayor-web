@@ -33,6 +33,7 @@ class El {
   constructor(t) { this.tagName = t.toUpperCase(); this.children = []; this.classList = { s: new Set(), add(c) { this.s.add(c); }, remove(c) { this.s.delete(c); }, toggle(c, f) { f ? this.s.add(c) : this.s.delete(c); }, contains(c) { return this.s.has(c); } }; this.style = {}; this.dataset = {}; this.attrs = {}; }
   get clientWidth() { return W; } get clientHeight() { return H; }
   setAttribute(k, v) { this.attrs[k] = v; } append(...n) { this.children.push(...n); } prepend(...n) { this.children.unshift(...n); } remove() {}
+  after() {} replaceChildren(...n) { this.children = n; }
   addEventListener() {} getContext() { return new Proxy({}, { get: () => () => {}, set: () => true }); }
 }
 const raf = [];
