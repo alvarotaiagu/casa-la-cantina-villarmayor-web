@@ -459,7 +459,10 @@ html.con-movimiento .pie-objeto:not(.cerrado) .placa { opacity: 0; }
 /* MANDO DE PORTADA: no viaja al sitio del cliente (lo quita scripts/quitar-portada.mjs) */
 /* una pastilla pequeña abajo a la izquierda; en el móvil, dos botones cortos en una fila */
 .mando { position: fixed; left: .75rem; bottom: .75rem; z-index: 45; display: flex; gap: 2px; padding: 3px; border-radius: 6px; background: rgb(20 22 25 / .86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
-.mando[hidden], html.cookies-abiertas .mando, html.menu-abierto .mando { display: none; }
+.mando[hidden], html.menu-abierto .mando { display: none; }
+/* con el aviso de cookies a la vista el mando sigue ahí (se abre el enlace de revisión y hay que ver los botones):
+   en el móvil el aviso ocupa todo el ancho abajo y el mando sube encima; en escritorio el aviso va a la derecha */
+@media (max-width: 899px) { html.cookies-abiertas .mando { bottom: calc(var(--cookies-alto, 7rem) + 1.5rem); } }
 .mando button { min-height: 32px; padding: 0 .75rem; border: 0; border-radius: var(--radio); background: transparent; color: #D9E0E3; font: 600 .8rem/1 var(--f-texto); cursor: pointer; white-space: nowrap; }
 .mando button[aria-pressed="true"] { background: #F2F4F1; color: var(--tinta); }
 .mando button:focus-visible { outline: 2px solid var(--foco-claro); outline-offset: 1px; }

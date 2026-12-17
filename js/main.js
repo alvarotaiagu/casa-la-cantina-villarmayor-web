@@ -111,7 +111,12 @@ CANTINA.portadas = arrancar();
 
 /* ---------- 6. cookies (la única cosa que se guarda: que has visto el aviso) ---------- */
 const avisoC = $('#cookies');
-if (!leer('cantina-cookies-vistas')) { avisoC.hidden = false; raiz.classList.add('cookies-abiertas'); }
+if (!leer('cantina-cookies-vistas')) {
+  avisoC.hidden = false; raiz.classList.add('cookies-abiertas');
+  // el mando de revisión se coloca encima del aviso: su alto real, también si cambia (giro, letra)
+  const alto = () => raiz.style.setProperty('--cookies-alto', avisoC.offsetHeight + 'px');
+  alto(); if ('ResizeObserver' in window) new ResizeObserver(alto).observe(avisoC);
+}
 $('#cookies-ok').addEventListener('click', () => { avisoC.hidden = true; raiz.classList.remove('cookies-abiertas'); guardar('cantina-cookies-vistas', '1'); });
 
 /* ---------- 7. galería: el índice marca la estancia que se ve ---------- */

@@ -252,11 +252,20 @@ try {
     await ctx.close();
   }
 
-  /* ---- 4. cookies: sale, se cierra, no vuelve; el mando se aparta mientras está ---- */
+  /* ---- 4. cookies: sale, se cierra, no vuelve; el mando sigue a la vista, sin pisarse con el aviso ---- */
   {
     const { ctx, page } = await abre(CON_MANDO ? '?revision' : '', { cookiesVistas: false });
     const v0 = await page.evaluate(() => getComputedStyle(document.getElementById('cookies')).display);
-    if (CON_MANDO) ok('con el aviso de cookies a la vista, el mando se aparta', await page.evaluate(() => getComputedStyle(document.getElementById('mando')).display === 'none'));
+    if (CON_MANDO) {
+      const mc = await page.evaluate(() => { const m = document.getElementById('mando'), c = document.getElementById('cookies'); const a = m.getBoundingClientRect(), b = c.getBoundingClientRect();
+        return { visible: getComputedStyle(m).display !== 'none' && a.height > 0, solapan: a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top }; });
+      ok('con el aviso de cookies a la vista, el mando se ve y no se pisan', mc.visible && !mc.solapan, JSON.stringify(mc));
+      await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(150);
+      const mm = await page.evaluate(() => { const a = document.getElementById('mando').getBoundingClientRect(), b = document.getElementById('cookies').getBoundingClientRect();
+        return { visible: a.height > 0, solapan: a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top }; });
+      ok('390×844: con el aviso de cookies, el mando sube encima y no se pisan', mm.visible && !mm.solapan, JSON.stringify(mm));
+      await page.setViewportSize({ width: 1280, height: 800 }); await page.waitForTimeout(150);
+    }
     await page.click('#cookies-ok');
     const v1 = await page.evaluate(k => ({ d: getComputedStyle(document.getElementById('cookies')).display, k: localStorage.getItem(k) }), CLAVE);
     if (CON_MANDO) ok('cerrado el aviso, el mando aparece', await page.evaluate(() => getComputedStyle(document.getElementById('mando')).display !== 'none'));
