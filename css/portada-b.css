@@ -1,0 +1,74 @@
+/* Casa La Cantina · portada B «Vuelve a su sitio» (js/portada-b.js)
+   Portada del boceto aprobado (ref/bocetos/css/b.css). El titular es su placa («CASA LA CANTINA 1890»,
+   pizarra oscura con letra blanca estrecha), en grande sobre su pared verde; al lado, la foto de la casa.
+   Al bajar, la foto crece y la placa vuela a su sitio en la fachada (matrix3d sobre sus cuatro esquinas,
+   medidas en ab12). La foto nunca pasa de su tamaño (1200 px): en pantallas grandes queda enmarcada en la
+   pared. Variables de Web (css/estilo.css) con su valor de respaldo; --alto-portada lo pone el JS en px. */
+.portada-b { position: relative; height: calc(var(--alto-portada, 800px) * 2.6); background: #B7CB84; }
+.portada-b .pb-escena { position: sticky; top: 0; height: var(--alto-portada, 800px); overflow: hidden; color: var(--tinta, #1C1F23); }
+
+/* la pared: el verde de la casa al sol (#C1D395 en la foto) algo más hondo, con revoco suave (≲ 8 %) */
+.portada-b .pb-pared {
+  position: absolute; inset: 0;
+  background-color: #B7CB84;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .25  0 0 0 0 .1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+.portada-b .pb-foto {
+  position: absolute; left: 0; top: 0; max-width: none; transform-origin: 50% 50%;
+  will-change: transform; box-shadow: 0 30px 60px -30px rgb(40 52 22 / .55);
+  user-select: none; -webkit-user-select: none;
+}
+/* enmarcada (pantalla mayor que la foto): un canto fino de pizarra, como la placa */
+.portada-b.pb-enmarcada .pb-foto { outline: 1px solid rgb(38 44 59 / .35); outline-offset: 0; }
+.portada-b .pb-velo {
+  position: absolute; z-index: 2; pointer-events: none; opacity: 0;
+  background: linear-gradient(to top, rgb(24 26 30 / .88), rgb(24 26 30 / .8) calc(100% - 90px), rgb(24 26 30 / 0));
+}
+
+/* la placa: 300 × 500 de diseño; el JS la coloca con matrix3d sobre cuatro esquinas */
+.portada-b .pb-placa {
+  position: absolute; left: 0; top: 0; z-index: 3; width: 300px; height: 500px; transform-origin: 0 0;
+  padding: 30px 24px 26px; color: #F3F4EF; box-sizing: border-box;
+  background: linear-gradient(160deg, #262C3B, #1B1F2B 60%, #171A24);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 18px 40px -16px rgb(30 38 14 / .6);
+  will-change: transform; backface-visibility: hidden;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.portada-b.pb-cogida .pb-placa { cursor: grabbing; }
+.portada-b .pb-placa h1 { margin: 0; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; line-height: .86; text-transform: uppercase; }
+.portada-b .pb-placa h1 > span { display: block; }
+.portada-b .pb-casa { font-size: 150px; letter-spacing: .01em; }
+.portada-b .pb-nombre { display: flex !important; align-items: flex-start; gap: 4px; margin-top: 18px; }
+.portada-b .pb-la { font-size: 30px; line-height: 1; margin-top: 8px; writing-mode: vertical-rl; transform: rotate(180deg); }
+.portada-b .pb-cantina { font-size: 84px; letter-spacing: -.005em; }
+.portada-b .pb-cantina::first-letter { font-size: 1.32em; }
+.portada-b .pb-ano { margin: 14px 0 0; text-align: right; font: 800 40px/1 'Big Shoulders Display', 'Arial Narrow', sans-serif; letter-spacing: .04em; }
+
+/* la pista del gesto, debajo de la placa (se va en cuanto se mueve) */
+.portada-b .pb-pista {
+  position: absolute; z-index: 3; margin: 0; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  font: 600 .78rem/1.2 var(--f-texto, 'Figtree', system-ui, sans-serif); color: #2F3A1A; letter-spacing: .02em;
+}
+
+.portada-b .pb-texto { position: absolute; z-index: 4; left: 40%; top: 30%; width: 22rem; }
+.portada-b .pb-lugar { margin: 0 0 .55rem; font-weight: 600; font-size: .95rem; color: #2F3A1A; }
+.portada-b .pb-entrada { margin: 0 0 1.5rem; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
+.portada-b .pb-botones { display: flex; flex-wrap: wrap; gap: .7rem; }
+.portada-b .pb-texto .boton.linea { color: var(--tinta, #1C1F23); }
+.portada-b .pb-texto.pb-abajo { color: #F7FAFB; }
+.portada-b .pb-texto.pb-abajo .pb-lugar { color: var(--celeste, #84C0D8); }
+.portada-b .pb-texto.pb-abajo .boton.linea { color: #F7FAFB; }
+
+@media (max-width: 700px) {
+  .portada-b .pb-entrada { font-size: 1.05rem; margin-bottom: 1.1rem; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .portada-b .pb-entrada { display: none; }
+}
+
+/* movimiento reducido: la foto con la placa ya en su sitio y el texto abajo, quietos */
+.portada-b.pb-quieto { height: auto; min-height: var(--alto-portada, 800px); }
+.portada-b.pb-quieto .pb-escena { position: relative; }
+.portada-b.pb-quieto .pb-placa { cursor: default; touch-action: auto; }
+.portada-b.pb-quieto .pb-velo { opacity: 1; }

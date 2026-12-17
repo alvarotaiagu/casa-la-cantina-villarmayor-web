@@ -1,0 +1,163 @@
+{
+ "desde": {
+  "nombre": "Casa La Cantina (Vilarmayor)",
+  "lat": 43.229091,
+  "lon": -6.914182
+ },
+ "fecha": "2026-12-17",
+ "fuente": "Rutas en coche de OSRM sobre OpenStreetMap (© colaboradores de OSM, ODbL); a pie, routing.openstreetmap.de. Destinos de OSM y Nominatim. Tiempos sin tráfico: orientativos.",
+ "sitios": [
+  {
+   "nombre": "Camino Primitivo",
+   "tipo": "camino",
+   "km": 2.8,
+   "minutos": 7,
+   "lat": 43.211347,
+   "lon": -6.908086,
+   "osm": "relation/19586856",
+   "aPie": {
+    "km": 2.8,
+    "minutos": 37
+   },
+   "nota": "El punto de la etapa Grandas de Salime - A Fonsagrada (OSM) más cercano a la casa por camino."
+  },
+  {
+   "nombre": "Castro y museo del Chao Samartín",
+   "tipo": "patrimonio",
+   "km": 5.0,
+   "minutos": 9,
+   "lat": 43.196094,
+   "lon": -6.924306,
+   "osm": "way/310152808"
+  },
+  {
+   "nombre": "Grandas de Salime",
+   "tipo": "pueblo",
+   "km": 6.0,
+   "minutos": 9,
+   "lat": 43.217659,
+   "lon": -6.875723,
+   "osm": "node/209249537"
+  },
+  {
+   "nombre": "Museo Etnográfico de Grandas de Salime",
+   "tipo": "patrimonio",
+   "km": 6.1,
+   "minutos": 10,
+   "lat": 43.217798,
+   "lon": -6.874219,
+   "osm": "way/375665356"
+  },
+  {
+   "nombre": "Presa de Salime",
+   "tipo": "agua",
+   "km": 12.2,
+   "minutos": 15,
+   "lat": 43.236489,
+   "lon": -6.846944,
+   "osm": "way/89754799"
+  },
+  {
+   "nombre": "A Fonsagrada",
+   "tipo": "pueblo",
+   "km": 27.6,
+   "minutos": 33,
+   "lat": 43.147408,
+   "lon": -7.060435,
+   "osm": "relation/344550"
+  },
+  {
+   "nombre": "San Martín de Oscos",
+   "tipo": "pueblo",
+   "km": 32.0,
+   "minutos": 39,
+   "lat": 43.283201,
+   "lon": -6.932677,
+   "osm": "relation/343615",
+   "nota": "Por Grandas, la AS-12 y la AS-11 por el Alto da Garganta: el valle del Agüeira no tiene puente más cerca."
+  },
+  {
+   "nombre": "Santa Eulalia de Oscos",
+   "tipo": "pueblo",
+   "km": 35.1,
+   "minutos": 43,
+   "lat": 43.258682,
+   "lon": -7.027874,
+   "osm": "relation/343619",
+   "nota": "Por la AS-12, la LU-701 y la LU-703 (Galicia) y la AS-27 por Santalla: el camino corto no lo hay por carretera."
+  },
+  {
+   "nombre": "Taramundi",
+   "tipo": "pueblo",
+   "km": 56.2,
+   "minutos": 78,
+   "lat": 43.36319,
+   "lon": -7.07778,
+   "osm": "relation/341871",
+   "nota": "Por la AS-12, la LU-701 y la LU-703 (Galicia): rodeo por las carreteras de montaña."
+  },
+  {
+   "nombre": "Playa de As Catedrais",
+   "tipo": "costa",
+   "km": 77.1,
+   "minutos": 80,
+   "lat": 43.554334,
+   "lon": -7.157379,
+   "osm": "relation/5484102"
+  },
+  {
+   "nombre": "Lugo",
+   "tipo": "ciudad",
+   "km": 77.7,
+   "minutos": 80,
+   "lat": 43.039527,
+   "lon": -7.456798,
+   "osm": "relation/348992"
+  },
+  {
+   "nombre": "Ribadeo",
+   "tipo": "costa",
+   "km": 79.4,
+   "minutos": 101,
+   "lat": 43.511372,
+   "lon": -7.126702,
+   "osm": "relation/345112"
+  },
+  {
+   "nombre": "Tapia de Casariego",
+   "tipo": "costa",
+   "km": 80.2,
+   "minutos": 82,
+   "lat": 43.51864,
+   "lon": -6.9094,
+   "osm": "relation/341870"
+  },
+  {
+   "nombre": "Navia",
+   "tipo": "costa",
+   "km": 80.9,
+   "minutos": 82,
+   "lat": 43.527505,
+   "lon": -6.675516,
+   "osm": "relation/346400"
+  },
+  {
+   "nombre": "Aeropuerto de Asturias",
+   "tipo": "aeropuerto",
+   "km": 140.8,
+   "minutos": 119,
+   "lat": 43.561619,
+   "lon": -6.03091,
+   "osm": "way/35951935"
+  },
+  {
+   "nombre": "Oviedo",
+   "tipo": "ciudad",
+   "km": 144.3,
+   "minutos": 131,
+   "lat": 43.353345,
+   "lon": -5.87951,
+   "osm": "relation/346397"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+/* ------------------------------------------------------------------
+   El valle, ahora (agente Dentro y Valle). Lee las variables de Web
+   (css/estilo.css): --fondo, --fondo-2, --texto, --texto-suave, --borde,
+   --cantina, --cantina-osc, --cantina-hondo, --pizarra, --cal, --foco,
+   --radio, --f-nombre, --f-texto, --curva. Claro y oscuro salen de ellas.
+   La figura la pone Web (#valle3d.hueco-3d, oculta); arranque.js la llena
+   y la enseña. El 16:9 (4:5 en el móvil) pasa de la figura al lienzo, para
+   que la barra de controles quede debajo y no tape el valle.
+   ------------------------------------------------------------------ */
+#valle3d.cv { aspect-ratio: auto; overflow: visible; background: none; border-radius: 0; display: flex; flex-direction: column; }
+#valle3d.cv[hidden] { display: none; }
+
+.cv-lienzo {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 9; width: 100%; border-radius: var(--radio);
+  background: var(--pizarra); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+@media (max-width: 700px) { .cv-lienzo { aspect-ratio: 4 / 5; } }
+.cv-lienzo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.cv-arrastra canvas { cursor: grabbing; }
+.cv-lienzo canvas:focus-visible { outline: 3px solid var(--celeste); outline-offset: -3px; }
+.cv-planb { z-index: 0; }
+.cv-canvas { z-index: 1; opacity: 0; transition: opacity .9s var(--curva); }
+.cv[data-estado="3d"] .cv-canvas { opacity: 1; }
+.cv:not([data-estado="3d"]) .cv-canvas { pointer-events: none; }
+
+/* los rótulos: un trazo hasta el punto y una etiqueta de pizarra (se lee sobre cualquier monte o cielo) */
+.cv-rotulos { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cv-rotulo { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .35s linear; will-change: transform; }
+.cv-rotulo.cv-visible { opacity: 1; }
+.cv-rotulo::before { content: ''; position: absolute; left: -.5px; bottom: 2px; width: 1px; height: 14px; background: rgb(242 244 241 / .85); }
+.cv-rotulo b, .cv-rotulo small { position: absolute; left: 0; transform: translateX(calc(-50% + var(--dx, 0px))); white-space: nowrap; }
+.cv-rotulo b {
+  bottom: 16px; padding: .22rem .5rem .26rem; border-radius: var(--radio); background: rgb(36 39 44 / .86); color: var(--cal);
+  font: 600 .8rem/1.15 var(--f-texto);
+}
+.cv-rotulo small { display: none; }
+.cv-rotulo.pico b { padding-bottom: 1.2rem; }
+.cv-rotulo.pico small { display: block; bottom: 19px; color: #C9D0D4; font: 400 .72rem/1 var(--f-texto); }
+.cv-rotulo.pueblo b { font-weight: 500; }
+.cv-rotulo.agua b, .cv-rotulo.rio b { background: rgb(0 90 124 / .86); font-weight: 500; }
+.cv-rotulo.casa b { background: var(--cantina-osc); color: #fff; font-weight: 700; }
+.cv-rotulo.peregrino b { background: #F2C33D; color: #1C1F23; font-weight: 700; }   /* el amarillo de las flechas del Camino */
+
+.cv-pista {
+  position: absolute; z-index: 5; left: 50%; top: 1rem; transform: translateX(-50%);
+  padding: .45rem .8rem; border-radius: var(--radio); background: rgb(36 39 44 / .86); color: var(--cal);
+  font: 600 .82rem/1.2 var(--f-texto); white-space: nowrap; pointer-events: none; transition: opacity .5s linear;
+}
+.cv-pista.cv-fuera, .cv:not([data-estado]) .cv-pista, .cv[data-estado="cargando"] .cv-pista { opacity: 0; }
+
+.cv-fps { position: absolute; z-index: 6; top: 8px; right: 8px; padding: .2rem .45rem; background: rgb(0 0 0 / .6); color: #9f9; font: 12px/1.2 ui-monospace, monospace; }
+
+/* la barra: punto de vista, el Camino y la hora */
+.cv-barra { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; padding-top: 1rem; font: 400 .95rem/1.3 var(--f-texto); }
+.cv-modos { display: inline-flex; border-radius: var(--radio); box-shadow: inset 0 0 0 1px var(--borde); }
+.cv-barra button {
+  min-height: 44px; padding: .55rem .95rem; border: 0; border-radius: var(--radio); background: transparent; color: inherit; cursor: pointer;
+  font: 600 .9rem/1 var(--f-texto); transition: background-color .2s, color .2s;
+}
+.cv-barra button:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.cv-barra button[aria-pressed="true"] { background: var(--cantina-osc); color: #fff; }
+.cv-ahora { box-shadow: inset 0 0 0 1px var(--borde); }
+.cv-etapa, .cv-hora { display: inline-flex; align-items: center; gap: .6rem; }
+.cv-etapa span, .cv-hora span { font-weight: 600; white-space: nowrap; }
+.cv-barra input[type="range"] { width: clamp(9rem, 20vw, 15rem); min-height: 44px; accent-color: var(--cantina-osc); cursor: pointer; }
+.cv-reloj { display: inline-flex; align-items: center; gap: .7rem; }
+.cv:not([data-estado="3d"]) .cv-modos, .cv:not([data-estado="3d"]) .cv-etapa { display: none; }
+
+.cv-dato { margin-top: .7rem; max-width: 62ch; font-weight: 500; }
+.cv-dato:empty { display: none; }
+.cv-estado { margin-top: .35rem; color: var(--texto-suave); }
+.cv-estado b { font: 600 1.05rem/1 var(--f-nombre); color: var(--texto); }
+.cv-pie { display: flex; flex-direction: column; gap: .3rem; padding-top: .8rem; font: 400 .84rem/1.5 var(--f-texto); color: var(--texto-suave); max-width: 72ch; }
+.cv-creditos { font-size: .78rem; }
+
+@media (max-width: 700px) {
+  .cv-barra { gap: .55rem .8rem; }
+  .cv-modos { width: 100%; }
+  .cv-modos button { flex: 1; }
+  .cv-etapa, .cv-reloj { width: 100%; }
+  .cv-etapa input, .cv-hora { flex: 1; }
+  .cv-hora input { width: 100%; }
+  .cv-rotulo b { font-size: .74rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-canvas, .cv-rotulo, .cv-pista { transition: none; }
+}

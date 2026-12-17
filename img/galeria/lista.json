@@ -1,0 +1,234 @@
+[
+ {
+  "nombre": "salon-1",
+  "estancia": "salon",
+  "origen": "ab01.jpg",
+  "alt": "El salón: la escalera de madera al altillo, la estufa de pellets y la mesa junto a la ventana",
+  "anchos": [
+   {
+    "fichero": "salon-1-800.webp",
+    "w": 800,
+    "h": 480
+   },
+   {
+    "fichero": "salon-1-1200.webp",
+    "w": 1200,
+    "h": 720
+   }
+  ]
+ },
+ {
+  "nombre": "salon-2",
+  "estancia": "salon",
+  "origen": "ab07.jpg",
+  "alt": "El salón comedor: mesa de madera con seis sillas, el sofá de rayas y la escalera",
+  "anchos": [
+   {
+    "fichero": "salon-2-800.webp",
+    "w": 800,
+    "h": 603
+   },
+   {
+    "fichero": "salon-2-1200.webp",
+    "w": 1200,
+    "h": 904
+   }
+  ]
+ },
+ {
+  "nombre": "salon-3",
+  "estancia": "salon",
+  "origen": "ab02.jpg",
+  "alt": "El sofá cama de rayas azules bajo la bicicleta de rueda alta pintada en la pared",
+  "anchos": [
+   {
+    "fichero": "salon-3-800.webp",
+    "w": 800,
+    "h": 600
+   },
+   {
+    "fichero": "salon-3-1200.webp",
+    "w": 1200,
+    "h": 900
+   }
+  ]
+ },
+ {
+  "nombre": "cocina-1",
+  "estancia": "cocina",
+  "origen": "ab08.jpg",
+  "alt": "La cocina: fregadero bajo la ventana, horno, placa, microondas y campana",
+  "anchos": [
+   {
+    "fichero": "cocina-1-800.webp",
+    "w": 800,
+    "h": 603
+   },
+   {
+    "fichero": "cocina-1-1200.webp",
+    "w": 1200,
+    "h": 904
+   }
+  ]
+ },
+ {
+  "nombre": "cocina-2",
+  "estancia": "cocina",
+  "origen": "ab00.jpg",
+  "alt": "La cocina vista desde el altillo, con la encimera de granito y el suelo de barro",
+  "anchos": [
+   {
+    "fichero": "cocina-2-800.webp",
+    "w": 800,
+    "h": 480
+   },
+   {
+    "fichero": "cocina-2-1200.webp",
+    "w": 1200,
+    "h": 720
+   }
+  ]
+ },
+ {
+  "nombre": "dormitorio-1",
+  "estancia": "dormitorio",
+  "origen": "ab10.jpg",
+  "alt": "El dormitorio de matrimonio, con paredes verde agua, contraventanas de madera y un cuadro del campo",
+  "anchos": [
+   {
+    "fichero": "dormitorio-1-800.webp",
+    "w": 800,
+    "h": 603
+   },
+   {
+    "fichero": "dormitorio-1-1200.webp",
+    "w": 1200,
+    "h": 904
+   }
+  ]
+ },
+ {
+  "nombre": "altillo-1",
+  "estancia": "altillo",
+  "origen": "ab05.jpg",
+  "alt": "El altillo bajo las vigas de madera, con dos camas y una alfombra roja",
+  "anchos": [
+   {
+    "fichero": "altillo-1-800.webp",
+    "w": 800,
+    "h": 1062
+   },
+   {
+    "fichero": "altillo-1-1200.webp",
+    "w": 1200,
+    "h": 1593
+   }
+  ]
+ },
+ {
+  "nombre": "altillo-2",
+  "estancia": "altillo",
+  "origen": "ab06.jpg",
+  "alt": "La barandilla de balaustres del altillo, abierta al salón, sobre la bicicleta pintada",
+  "anchos": [
+   {
+    "fichero": "altillo-2-800.webp",
+    "w": 800,
+    "h": 603
+   },
+   {
+    "fichero": "altillo-2-1200.webp",
+    "w": 1200,
+    "h": 904
+   }
+  ]
+ },
+ {
+  "nombre": "banos-1",
+  "estancia": "banos",
+  "origen": "ab03.jpg",
+  "alt": "El baño con ducha de mampara, lavabo y ventana",
+  "anchos": [
+   {
+    "fichero": "banos-1-800.webp",
+    "w": 612,
+    "h": 816
+   }
+  ]
+ },
+ {
+  "nombre": "banos-2",
+  "estancia": "banos",
+  "origen": "2022-08-img-20220612-wa0034.jpg",
+  "alt": "El aseo, con la lavadora junto a la ventana",
+  "anchos": [
+   {
+    "fichero": "banos-2-800.webp",
+    "w": 800,
+    "h": 1063
+   }
+  ]
+ },
+ {
+  "nombre": "fuera-1",
+  "estancia": "fuera",
+  "origen": "ab12.jpg",
+  "alt": "La casa: un cubo verde con tejado de pizarra a cuatro aguas, la farola de forja y el valle detrás",
+  "anchos": [
+   {
+    "fichero": "fuera-1-800.webp",
+    "w": 800,
+    "h": 450
+   },
+   {
+    "fichero": "fuera-1-1200.webp",
+    "w": 1200,
+    "h": 675
+   }
+  ]
+ },
+ {
+  "nombre": "fuera-2",
+  "estancia": "fuera",
+  "origen": "ab11.jpg",
+  "alt": "La explanada al sol: la barbacoa de obra, la mesa de madera y el anexo con su toldo de rayas",
+  "anchos": [
+   {
+    "fichero": "fuera-2-800.webp",
+    "w": 800,
+    "h": 603
+   },
+   {
+    "fichero": "fuera-2-1200.webp",
+    "w": 1200,
+    "h": 904
+   }
+  ]
+ },
+ {
+  "nombre": "fuera-3",
+  "estancia": "fuera",
+  "origen": "2022-08-img-20220612-wa0050.jpg",
+  "alt": "La casa desde el camino de la aldea, tras el muro de pizarra, con los montes al fondo",
+  "anchos": [
+   {
+    "fichero": "fuera-3-800.webp",
+    "w": 800,
+    "h": 602
+   }
+  ]
+ },
+ {
+  "nombre": "fuera-4",
+  "estancia": "fuera",
+  "origen": "2022-08-img-20220612-wa0006.jpg",
+  "alt": "La barbacoa de obra sobre el muro de pizarra",
+  "anchos": [
+   {
+    "fichero": "fuera-4-800.webp",
+    "w": 800,
+    "h": 1063
+   }
+  ]
+ }
+]

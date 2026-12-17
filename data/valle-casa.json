@@ -1,0 +1,102 @@
+{
+ "casa": {
+  "lat": 43.229091,
+  "lon": -6.914182,
+  "suelo": 490.0,
+  "nota": "Vértice del tejado a cuatro aguas medido en la ortofoto PNOA; edificio A04801800PH68H del Catastro (AL VILLARMAYOR 18(A), 1890, 98 m² construidos). Ver VALLE.md."
+ },
+ "catastro": {
+  "rc": "A04801800PH68H",
+  "direccion": "AL VILLARMAYOR 18(A) 33730 GRANDAS DE SALIME (ASTURIAS)",
+  "ano": 1890,
+  "m2": 98,
+  "usos": [
+   {
+    "planta": "00",
+    "uso": "almacén",
+    "m2": 37
+   },
+   {
+    "planta": "00",
+    "uso": "aparcamiento",
+    "m2": 24
+   },
+   {
+    "planta": "01",
+    "uso": "vivienda",
+    "m2": 37
+   }
+  ],
+  "desfase": [
+   0.75,
+   0.72
+  ],
+  "cubo": [
+   [
+    3.31,
+    -2.17
+   ],
+   [
+    1.77,
+    3.39
+   ],
+   [
+    -3.27,
+    2.28
+   ],
+   [
+    -1.81,
+    -3.5
+   ]
+  ],
+  "anexo": [
+   [
+    2.9,
+    -2.39
+   ],
+   [
+    -1.81,
+    -3.5
+   ],
+   [
+    0.79,
+    -8.5
+   ],
+   [
+    4.45,
+    -7.28
+   ],
+   [
+    4.53,
+    -7.28
+   ]
+  ],
+  "nota": "Polígonos en metros desde el vértice (x este, z sur), ya corridos el desfase con la ortofoto."
+ },
+ "paredes": {
+  "oeste": 14.2,
+  "sur": 102.4
+ },
+ "foto_ab12": {
+  "rumbo": 69.1,
+  "cabeceo": -0.6,
+  "alabeo": -1.9,
+  "hfov": 54.0,
+  "focal": 1177,
+  "filaCentro": 400,
+  "desde": [
+   -12.4,
+   5.2
+  ],
+  "moldura": 2.9,
+  "silueta": {
+   "mediana": 0.45,
+   "p90": 0.68,
+   "rumbos": [
+    84.5,
+    96.1
+   ]
+  }
+ },
+ "fecha": "2026-12-17"
+}

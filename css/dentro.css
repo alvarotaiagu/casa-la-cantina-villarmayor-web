@@ -1,0 +1,72 @@
+/* ------------------------------------------------------------------
+   La casa por dentro (agente Dentro y Valle). Lee las variables de Web
+   (css/estilo.css): --fondo, --fondo-2, --texto, --texto-suave, --borde,
+   --cantina-osc, --cal, --pizarra, --celeste, --radio, --f-texto,
+   --f-nombre, --curva. Claro y oscuro salen de ellas.
+   La figura la pone Web (#dentro.hueco-3d, oculta); arranque.js la llena.
+   El 16:9 (4:5 en el móvil) pasa de la figura al lienzo: los botones y
+   el aviso van debajo y no tapan la casa.
+   ------------------------------------------------------------------ */
+#dentro.cd { aspect-ratio: auto; overflow: visible; background: none; border-radius: 0; display: flex; flex-direction: column; }
+#dentro.cd[hidden] { display: none; }
+
+.cd-lienzo {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 9; width: 100%; border-radius: var(--radio);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--celeste) 38%, var(--fondo-2)) 0%, var(--fondo-2) 70%);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+@media (max-width: 700px) { .cd-lienzo { aspect-ratio: 4 / 5; } }
+.cd-lienzo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.cd-arrastra canvas { cursor: grabbing; }
+.cd-lienzo canvas:focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
+
+/* el aviso, siempre a la vista dentro del lienzo */
+.cd-aviso {
+  position: absolute; z-index: 4; left: .7rem; top: .7rem; max-width: calc(100% - 1.4rem);
+  padding: .32rem .6rem; border-radius: var(--radio); background: rgb(36 39 44 / .84); color: var(--cal);
+  font: 600 .78rem/1.25 var(--f-texto); pointer-events: none;
+}
+.cd-carga { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--texto-suave); font: 500 .95rem/1 var(--f-texto); }
+
+/* los rótulos: botones sobre el suelo de cada estancia */
+.cd-rotulos { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cd-rotulo {
+  position: absolute; left: 0; top: 0; min-height: 36px; padding: .4rem .7rem; border: 0; border-radius: var(--radio);
+  background: rgb(36 39 44 / .88); color: var(--cal); font: 600 .84rem/1 var(--f-texto); white-space: nowrap; cursor: pointer;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s linear, visibility 0s .3s, background-color .2s;
+}
+.cd-rotulo.cd-visible { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s linear, visibility 0s, background-color .2s; }
+.cd-rotulo:hover { background: var(--cantina-osc); }
+.cd-rotulo:focus-visible { outline: 2px solid var(--celeste); outline-offset: 2px; }
+.cd-rotulo:active { transform: none; }
+.cd-rotulo[data-estancia="fuera"] { background: rgb(36 39 44 / .7); font-weight: 500; }
+
+.cd-fps { position: absolute; z-index: 6; bottom: 8px; right: 8px; padding: .2rem .45rem; background: rgb(0 0 0 / .6); color: #9f9; font: 12px/1.2 ui-monospace, monospace; }
+
+/* la barra: las tres paradas y la pista */
+.cd-barra { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; padding-top: 1rem; }
+.cd-paradas { display: inline-flex; border-radius: var(--radio); box-shadow: inset 0 0 0 1px var(--borde); }
+.cd-paradas button {
+  min-height: 44px; padding: .55rem 1rem; border: 0; border-radius: var(--radio); background: transparent; color: inherit; cursor: pointer;
+  font: 600 .92rem/1 var(--f-texto); transition: background-color .2s, color .2s;
+}
+.cd-paradas button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 9%, transparent); }
+.cd-paradas button[aria-pressed="true"] { background: var(--cantina-osc); color: #fff; }
+.cd-paradas button:disabled { opacity: .55; cursor: default; }
+.cd-pista { flex: 1 1 18rem; color: var(--texto-suave); font-size: .92rem; }
+
+.cd-pie { display: grid; gap: .45rem; padding-top: .8rem; max-width: 72ch; font: 400 .88rem/1.5 var(--f-texto); color: var(--texto-suave); }
+.cd-pie strong { color: var(--texto); }
+.cd-mensaje:empty { display: none; }
+.cd-mensaje { color: var(--texto); }
+.cd-que summary { cursor: pointer; color: var(--acento-texto); font-weight: 600; min-height: 44px; display: flex; align-items: center; width: fit-content; }
+.cd-que ul { margin: .3rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.cd-que b { color: var(--texto); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .cd-paradas { width: 100%; }
+  .cd-paradas button { flex: 1; padding-inline: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-rotulo, .cd-rotulo.cd-visible { transition: none; }
+}

@@ -1,0 +1,106 @@
+{
+  "aviso": "Esquema orientativo, sin plano",
+  "nota": "Reparto deducido de las fotos de Airbnb y de su web (ref/origen/) y de la ficha del Catastro A04801800PH68H; sin plano. Marco: metros desde la esquina noroeste del cubo por fuera; x hacia el este (a lo largo de la fachada norte), z hacia el sur, y desde el suelo de la planta de la casa. Cada pieza lleva deducido o inventado y su razón.",
+  "medidas": {
+    "cubo": { "x0": 0, "z0": 0, "x1": 5.2, "z1": 5.9, "muro": 0.45 },
+    "anexo": { "x0": 0.2, "z0": -5.0, "x1": 5.2, "z1": 0, "muro": 0.3 },
+    "alero": 2.6,
+    "cumbrera": 1.75,
+    "vuelo": 0.3,
+    "altillo": 2.15,
+    "anexoAlto": 2.7,
+    "anexoCaida": 0.45,
+    "explanada": -0.7,
+    "camino": -2.4,
+    "razones": {
+      "cubo": "deducido: el edificio del Catastro mide 5,2 × 5,9 m por fuera (polígono de la parte de dos plantas); muro de 45 cm, el de piedra de una casa de 1890 enfoscada (ab12).",
+      "anexo": "deducido: el Catastro le da 24 m² en una planta pegada al norte del cubo, con la pared este a haces con la del cubo (ab04, ab11); muro de 30 cm, más nuevo (fachada lisa y canalón).",
+      "alero": "deducido: medido en ab12 con la cámara casada sobre el Catastro, unos 2,6 m del suelo de la casa a la moldura.",
+      "cumbrera": "deducido: en ab12 el tejado sube unos 1,75 m sobre el alero (pendiente de unos 31°), con el remate de cinc en la punta.",
+      "vuelo": "deducido: el alero sale poco en ab12 y ab04.",
+      "altillo": "deducido: ab06 enseña la barandilla del altillo por encima del arco de la entrada; el suelo, a unos 2,15 m para que quepa la puerta debajo.",
+      "anexoAlto": "deducido: en ab04 la pared del anexo llega casi al alero del cubo.",
+      "anexoCaida": "inventado: el anexo tiene tejado de una sola agua (ab04, ab09); la caída hacia el oeste, por ver su canto recto desde la explanada.",
+      "explanada": "deducido: a la puerta del dormitorio se sube por cuatro escalones desde la explanada (ab04, ab11).",
+      "camino": "deducido: por el camino de la aldea la casa enseña una planta más, con una puerta baja (ab12)."
+    }
+  },
+  "estancias": [
+    {
+      "id": "salon", "nombre": "Salón", "foto": "salon", "planta": "baja", "rect": [2.2, 0.45, 4.75, 3.9],
+      "deducido": true,
+      "razon": "Las fotos ab01, ab02, ab07 y la web enseñan una sola sala: el sofá cama de rayas contra la pared de la bicicleta, la escalera con armarios debajo, la estufa de pellets y la mesa junto a la ventana."
+    },
+    {
+      "id": "cocina", "nombre": "Cocina", "foto": "cocina", "planta": "baja", "rect": [2.2, 3.9, 4.75, 5.45],
+      "deducido": true,
+      "razon": "La cocina es parte de la misma sala (ab00 y la foto 13 de su web, tomadas desde el altillo): encimera de granito con el fregadero bajo una ventana de contraventanas (ab08), en la fachada sur."
+    },
+    {
+      "id": "altillo", "nombre": "Altillo", "foto": "altillo", "planta": "altillo", "rect": [0.45, 0.45, 2.2, 5.45],
+      "deducido": true,
+      "razon": "ab05, ab06 y la foto 6 de su web: dos camas bajo las vigas y una barandilla de balaustres abierta a la sala. Que ocupe la mitad oeste es deducido: la escalera sube desde la sala y desde él se fotografía la mesa y la cocina."
+    },
+    {
+      "id": "dormitorio", "nombre": "Dormitorio", "foto": "dormitorio", "planta": "baja", "rect": [2.2, -4.7, 4.9, 0],
+      "deducido": true,
+      "razon": "ab10 y la foto 10 de su web: paredes verde agua y una puerta acristalada con contraventanas, la misma que se ve en ab04 con escalones a la explanada. Por eso va en el anexo, mirando al este."
+    },
+    {
+      "id": "banos", "nombre": "Baño", "foto": "banos-1", "planta": "baja", "rect": [0.5, -4.7, 2.2, -2.3],
+      "inventado": true,
+      "razon": "Hay un baño con ducha (ab03); dónde está, no sale en ninguna foto. Va en el anexo, junto al dormitorio, porque el cubo no tiene sitio para él."
+    },
+    {
+      "id": "aseo", "nombre": "Aseo", "foto": "banos-2", "planta": "baja", "rect": [1.35, 0.45, 2.2, 2.0],
+      "inventado": true,
+      "razon": "Hay un aseo estrecho con la lavadora y una ventana (foto 5 de su web). Su sitio, bajo el altillo y con ventana al oeste, es inventado."
+    },
+    {
+      "id": "fuera", "nombre": "La explanada", "foto": "fuera-2", "planta": "fuera", "rect": [5.6, -5.0, 13.5, 6.5],
+      "deducido": true,
+      "razon": "ab04, ab09, ab11 y la foto 14 de su web: una explanada de hormigón al este, con la barbacoa de obra, la mesa de madera y el anexo bajo con el toldo de rayas. En la ortofoto del PNOA, al este de la casa."
+    }
+  ],
+  "sinFotos": [
+    { "id": "paso", "nombre": "Entrada", "planta": "baja", "rect": [0.45, 0.45, 1.35, 5.45], "inventado": true,
+      "razon": "ab06 enseña un arco bajo el altillo con un cartel de salida; el pasillo que lleva a la puerta del oeste y al anexo es inventado." },
+    { "id": "armario", "nombre": "Bajo el altillo", "planta": "baja", "rect": [1.35, 2.0, 2.2, 3.7], "inventado": true,
+      "razon": "No sale en ninguna foto; puede ser un armario o una despensa." },
+    { "id": "pasillo-anexo", "nombre": "Pasillo", "planta": "baja", "rect": [0.5, -2.3, 2.2, 0], "inventado": true,
+      "razon": "Algo tiene que unir el cubo con el anexo; no sale en las fotos." },
+    { "id": "almacen", "nombre": "Bajo (almacén)", "planta": "bajo", "rect": [0.45, 0.45, 4.75, 5.45], "deducido": true,
+      "razon": "El Catastro da 37 m² de almacén en la planta de abajo, la del camino, con su puerta baja en ab12. No se alquila y no hay fotos." }
+  ],
+  "huecos": [
+    { "muro": "oeste", "tipo": "puerta", "desde": 4.0, "hasta": 4.9, "base": 0, "alto": 2.05, "deducido": true, "razon": "ab12: la puerta de la casa da al camino, en la fachada oeste, con escalones." },
+    { "muro": "sur", "tipo": "ventana", "desde": 3.0, "hasta": 4.0, "base": 0.95, "alto": 1.1, "deducido": true, "razon": "ab12 y ab08: la ventana de la cocina, en la fachada sur junto a la placa." },
+    { "muro": "este", "tipo": "ventana", "desde": 2.0, "hasta": 3.0, "base": 0.9, "alto": 1.1, "deducido": true, "razon": "ab07: la mesa está junto a una ventana; al este, sobre la explanada." },
+    { "muro": "este-anexo", "tipo": "puerta", "desde": -3.2, "hasta": -2.1, "base": 0, "alto": 2.1, "deducido": true, "razon": "ab04 y ab10: la puerta acristalada del dormitorio, con cuatro escalones a la explanada." },
+    { "muro": "oeste-anexo", "tipo": "ventana", "desde": -4.2, "hasta": -3.5, "base": 1.2, "alto": 0.7, "inventado": true, "razon": "El baño tiene ventana (ab03); en qué muro, no se sabe." }
+  ],
+  "muebles": [
+    { "tipo": "sofa", "planta": "baja", "rect": [2.25, 1.7, 3.1, 3.6], "alto": 0.8, "color": "#2F4E9A", "deducido": true, "razon": "ab02: sofá cama de rayas azules contra la pared de la bicicleta." },
+    { "tipo": "mesa", "planta": "baja", "rect": [3.55, 1.9, 4.55, 3.2], "alto": 0.76, "color": "#B9854E", "sillas": 4, "deducido": true, "razon": "ab07 y la foto 13 de su web: mesa de madera junto a la ventana." },
+    { "tipo": "escalera", "planta": "baja", "rect": [2.2, 0.45, 4.1, 1.25], "alto": 2.15, "color": "#A8743F", "deducido": true, "razon": "ab01, ab02, ab07: escalera de madera con armarios debajo; sube a lo largo del muro norte hacia el altillo." },
+    { "tipo": "estufa", "planta": "baja", "rect": [4.15, 0.55, 4.6, 0.95], "alto": 0.95, "color": "#5A1F24", "deducido": true, "razon": "ab01 y ab07: la estufa de pellets al pie de la escalera." },
+    { "tipo": "encimera", "planta": "baja", "rect": [2.5, 4.85, 4.75, 5.45], "alto": 0.9, "color": "#C9A57A", "deducido": true, "razon": "ab08: muebles de madera clara con encimera de granito, fregadero bajo la ventana, horno y placa." },
+    { "tipo": "encimera", "planta": "baja", "rect": [4.15, 3.95, 4.75, 4.85], "alto": 0.9, "color": "#C9A57A", "deducido": true, "razon": "La foto 13 de su web enseña la encimera en L hacia la mesa." },
+    { "tipo": "cama", "planta": "altillo", "rect": [0.55, 0.6, 1.5, 2.6], "alto": 0.45, "color": "#2C6FB5", "deducido": true, "razon": "ab05: dos camas, una de cuadros azules y verdes." },
+    { "tipo": "cama", "planta": "altillo", "rect": [0.55, 3.2, 1.5, 5.2], "alto": 0.45, "color": "#3E9A57", "deducido": true, "razon": "ab05 y la foto 6 de su web: la otra cama, en verde y azul." },
+    { "tipo": "alfombra", "planta": "altillo", "rect": [1.6, 2.2, 2.1, 3.6], "alto": 0.02, "color": "#8E2A2A", "deducido": true, "razon": "ab05: alfombra roja entre las camas." },
+    { "tipo": "cama", "planta": "baja", "rect": [3.0, -4.6, 4.6, -2.6], "alto": 0.55, "color": "#7E3448", "deducido": true, "razon": "ab10: cama de matrimonio con colcha granate (en 2022 eran dos camas, foto 10 de su web)." },
+    { "tipo": "ducha", "planta": "baja", "rect": [0.6, -4.6, 1.5, -3.7], "alto": 2.0, "color": "#DDE6EA", "deducido": true, "razon": "ab03: plato de ducha con mampara." },
+    { "tipo": "lavabo", "planta": "baja", "rect": [1.7, -4.6, 2.15, -4.1], "alto": 0.85, "color": "#F2F4F1", "deducido": true, "razon": "ab03: lavabo de pie e inodoro." },
+    { "tipo": "lavadora", "planta": "baja", "rect": [1.6, 0.5, 2.15, 1.05], "alto": 0.85, "color": "#F2F4F1", "deducido": true, "razon": "Foto 5 de su web: la lavadora en el aseo." },
+    { "tipo": "mesa", "planta": "fuera", "rect": [7.2, 1.2, 9.0, 2.0], "alto": 0.75, "color": "#B9854E", "deducido": true, "razon": "ab04 y la foto 7 de su web: mesa de picnic de madera junto a la pared." },
+    { "tipo": "barbacoa", "planta": "fuera", "rect": [11.4, -3.4, 12.4, -2.5], "alto": 2.2, "color": "#B9B6AE", "deducido": true, "razon": "ab04 y la foto 4 de su web: barbacoa de obra sobre el muro de pizarra." },
+    { "tipo": "caseta", "planta": "fuera", "rect": [6.0, 4.2, 8.4, 6.2], "alto": 2.1, "color": "#3C8A3E", "deducido": true, "razon": "ab04: un cuarto bajo verde con el toldo de rayas, al sureste. Lo que guarda no sale en las fotos." }
+  ],
+  "deducciones": [
+    { "que": "La puerta de la casa da al oeste, al camino; la explanada y el dormitorio, al este.", "deducido": true, "razon": "Fotos casadas con el Catastro y la ortofoto (VALLE.md: ab12 mira al este-nordeste a la fachada oeste y a la sur)." },
+    { "que": "Abajo hay un almacén que no se alquila.", "deducido": true, "razon": "Ficha del Catastro: 37 m² de almacén en la planta del camino." },
+    { "que": "El anexo era una cochera y hoy guarda el dormitorio y el baño.", "deducido": true, "razon": "El Catastro lo da como aparcamiento de 24 m²; en las fotos tiene una puerta acristalada y el dormitorio verde agua." },
+    { "que": "Dónde van el baño, el aseo y la entrada por dentro.", "inventado": true, "razon": "No hay foto que lo enseñe; van donde cabe una casa de 5 plazas con dos baños." }
+  ]
+}

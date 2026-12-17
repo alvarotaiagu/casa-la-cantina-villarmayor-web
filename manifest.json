@@ -1,0 +1,10 @@
+{
+  "name": "Casa La Cantina · Vilarmayor, Grandas de Salime",
+  "short_name": "La Cantina",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F2F4F1",
+  "theme_color": "#24272C",
+  "icons": [{ "src": "marca/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

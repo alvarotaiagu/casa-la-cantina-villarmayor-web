@@ -1,0 +1,150 @@
+/* Casa La Cantina · portada A «El tejado» (js/portada-a.js)
+   Portada del boceto aprobado (ref/bocetos/css/a.css). El chevrón de su logo se posa en el tejado, debajo
+   se dibuja la casa calcada de la foto ab12 y el dibujo se hace foto; «LA CANTINA» sube por detrás del
+   tejado. Todo va dentro de <section id="portada" class="portada-a">; las variables son de Web
+   (css/estilo.css) y aquí llevan su valor de respaldo. El alto es --alto-portada, en px, lo pone el JS
+   (no se rehace con la barra del móvil). */
+.portada-a {
+  position: relative; height: calc(var(--alto-portada, 800px) * 1.9);
+  background: var(--pizarra, #24272C); color: #F7FAFB;
+}
+.portada-a .pa-escena { position: sticky; top: 0; height: var(--alto-portada, 800px); overflow: hidden; }
+.portada-a .pa-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.portada-a.pa-arrastrando .pa-svg { cursor: grabbing; }
+.pa-solo-lector {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* las capas de la escena */
+.portada-a .pa-cielo-dibujo { fill: #12437A; }
+.portada-a .pa-fondo, .portada-a .pa-frente { opacity: 0; }
+.portada-a .pa-tinte-calido { fill: #E3875B; opacity: 0; mix-blend-mode: multiply; pointer-events: none; }
+.portada-a .pa-tinte-noche { fill: #0B1F4A; opacity: 0; pointer-events: none; }
+.portada-a .pa-estrellas { opacity: 0; }
+.portada-a .pa-estrellas circle { fill: #F4F1E6; }
+.portada-a .pa-sol { opacity: 0; pointer-events: none; }
+.portada-a .pa-sol-disco { fill: #FFF6DA; }
+.portada-a .pa-nombre text { fill: #F7FAFB; }
+.portada-a .pa-nombre-casa { font: 500 34px var(--f-nombre, 'Unbounded', 'Arial Black', sans-serif); letter-spacing: .42em; }
+.portada-a .pa-nombre-cantina { font: 800 120px var(--f-nombre, 'Unbounded', 'Arial Black', sans-serif); letter-spacing: -.01em; }
+.portada-a .pa-nombre { opacity: 0; }
+.portada-a .pa-luces { opacity: 0; mix-blend-mode: screen; }
+.portada-a .pa-luz-ventana { fill: #FFC977; }
+.portada-a .pa-importa { pointer-events: none; }
+
+/* el chevrón de su logo */
+.portada-a .pa-chevron .b1 { stroke: url(#pa-degradado); }
+.portada-a .pa-chevron .b2 { stroke: #F7FAFB; }
+.portada-a .pa-chevron .b3 { stroke: var(--celeste, #84C0D8); }
+
+/* el dibujo: un plano de líneas blancas sobre el azul hondo del logo */
+.portada-a .pa-fase path { stroke: #F4F8FA; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.portada-a .pa-fase path.fino { stroke-width: 1.2; stroke-opacity: .7; }
+.portada-a .pa-fase path.piedra { stroke-width: 1; stroke-opacity: .5; }
+.portada-a .pa-remate circle, .portada-a .pa-remate path { fill: #F4F8FA; }
+.portada-a .pa-remate { opacity: 0; }
+/* rótulos de plano: línea de referencia con su punto y el nombre de la pieza */
+.portada-a .pa-rotulos { opacity: 0; font-family: var(--f-texto, 'Figtree', system-ui, sans-serif); font-weight: 600; letter-spacing: .06em; }
+.portada-a .pa-rotulo path { stroke: #CFE4EE; fill: none; }
+.portada-a .pa-rotulo circle { fill: #CFE4EE; }
+.portada-a .pa-rotulo text { fill: #F4F8FA; stroke: none; text-transform: uppercase; }
+
+/* la cartela del plano (se va con el dibujo) */
+.portada-a .pa-cartela {
+  position: absolute; z-index: 2; bottom: 2rem; right: 2rem; opacity: 0; pointer-events: none;
+  display: grid; min-width: 15.5rem; border: 1px solid rgb(244 248 250 / .75);
+  font: 600 .7rem/1.2 var(--f-texto, 'Figtree', system-ui, sans-serif); letter-spacing: .1em; text-transform: uppercase; color: #F4F8FA;
+}
+.portada-a .pa-cartela > * { padding: .45rem .7rem; }
+.portada-a .pa-cartela > * + * { border-top: 1px solid rgb(244 248 250 / .45); }
+.portada-a .pa-cartela b { font: 800 .9rem/1.1 var(--f-nombre, 'Unbounded', sans-serif); letter-spacing: .02em; }
+.portada-a .pa-cartela-pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.portada-a .pa-cartela-pie i { font: 800 1.15rem/1 var(--f-nombre, 'Unbounded', sans-serif); font-style: normal; letter-spacing: .02em; }
+
+/* el texto: lo coloca el JS donde no tape la casa (medido); el velo va solo detrás de él */
+.portada-a .pa-velo {
+  position: absolute; z-index: 2; pointer-events: none; opacity: 0;
+  /* detrás de las letras, .8 (celeste sobre la pared verde al sol ≥ 4,5:1, medido); fuera, se difumina */
+  background: rgb(22 24 28 / .8); border-radius: 36px;
+  box-shadow: 0 0 90px 30px rgb(22 24 28 / .62);
+}
+.portada-a .pa-texto {
+  position: absolute; z-index: 3; right: clamp(1.1rem, 5vw, 4.5rem); bottom: 2.4rem;
+  width: min(27rem, 40vw); opacity: 0; transform: translateY(14px);
+}
+.portada-a .pa-lugar { margin: 0 0 .55rem; font-weight: 600; font-size: .95rem; color: var(--celeste, #84C0D8); }
+.portada-a .pa-entrada { margin: 0 0 1.5rem; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; color: #F7FAFB; }
+.portada-a .pa-botones { display: flex; flex-wrap: wrap; gap: .7rem; }
+.portada-a .pa-texto .boton.linea { color: #F7FAFB; }
+
+/* la hora: la luz de ahora y el mando para ver la casa a otra hora de hoy */
+.portada-a .pa-hora {
+  position: absolute; z-index: 3; left: clamp(1.1rem, 4vw, 3rem); bottom: 2rem; opacity: 0;
+  width: min(21rem, 34vw); padding: .55rem .8rem .6rem; border-radius: var(--radio, 4px);
+  background: rgb(22 24 28 / .72); color: #F7FAFB; font-size: .82rem; line-height: 1.35;
+}
+.portada-a .pa-hora p { margin: 0; }
+.portada-a .pa-luz-ahora { font-weight: 600; }
+.portada-a .pa-otra { margin-top: .2rem !important; color: #D9E6EC; }
+.portada-a .pa-otra[hidden] { display: none; }
+.portada-a .pa-volver {
+  margin: 0; padding: .1rem 0; border: 0; background: none; color: #F7FAFB; font: inherit; font-weight: 600;
+  text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
+}
+.portada-a .pa-hora-mando { display: block; margin: .3rem 0 .1rem; }
+.portada-a .pa-hora-mando input {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; margin: 0;
+  background: transparent; cursor: pointer; touch-action: pan-y;
+}
+.portada-a .pa-hora-mando input::-webkit-slider-runnable-track { height: 2px; background: rgb(247 250 251 / .55); border-radius: 1px; }
+.portada-a .pa-hora-mando input::-moz-range-track { height: 2px; background: rgb(247 250 251 / .55); border-radius: 1px; }
+.portada-a .pa-hora-mando input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border: 0; border-radius: 50%;
+  background: #FFE7A8; box-shadow: 0 0 0 5px rgb(255 214 120 / .28), 0 0 18px 4px rgb(255 200 100 / .45);
+}
+.portada-a .pa-hora-mando input::-moz-range-thumb {
+  width: 22px; height: 22px; border: 0; border-radius: 50%;
+  background: #FFE7A8; box-shadow: 0 0 0 5px rgb(255 214 120 / .28), 0 0 18px 4px rgb(255 200 100 / .45);
+}
+.portada-a .pa-hora-mando input:focus-visible { outline: 2px solid var(--celeste, #84C0D8); outline-offset: 2px; }
+
+/* la luz de partida pinta el plano (antes de la foto) */
+.portada-a.pa-tarde .pa-cielo-dibujo { fill: url(#pa-cielo-tarde); }
+.portada-a.pa-noche .pa-cielo-dibujo { fill: #0C1630; }
+
+/* móvil en vertical: la escena arriba (la casa no cabe entera a lo ancho) y el texto debajo, sobre pizarra.
+   El nombre va en dos renglones («CASA LA» / «CANTINA»), lo pone el JS. */
+.portada-a.pa-vertical { height: calc(var(--alto-portada, 800px) * 1.25); }
+.portada-a.pa-vertical .pa-svg { height: var(--alto-escena, 64%); }
+.portada-a.pa-vertical .pa-velo { display: none; }
+.portada-a.pa-vertical .pa-texto {
+  left: clamp(1.1rem, 5vw, 2rem); right: clamp(1.1rem, 5vw, 2rem); width: auto;
+  top: calc(var(--alto-escena, 400px) + 1.15rem); bottom: auto;
+}
+.portada-a.pa-vertical .pa-entrada { font-size: 1.08rem; margin-bottom: 1.1rem; }
+.portada-a.pa-vertical .pa-hora { left: clamp(.6rem, 3vw, 1rem); right: clamp(.6rem, 3vw, 1rem); width: auto; }
+.portada-a.pa-vertical .pa-cartela { left: clamp(.6rem, 3vw, 1rem); right: auto; bottom: auto; top: calc(var(--alto-escena, 400px) - 6.4rem); min-width: 0; font-size: .62rem; }
+.portada-a.pa-vertical .pa-cartela > * { padding: .3rem .55rem; }
+@media (max-height: 700px) {
+  .portada-a.pa-vertical .pa-lugar { display: none; }
+}
+/* en vertical, la hora es una tira baja al pie de la escena: el texto a la izquierda y el mando a la derecha */
+.portada-a.pa-vertical .pa-hora {
+  display: grid; grid-template-columns: minmax(0, 1fr) 40%; grid-template-areas: "luz mando" "otra mando";
+  align-items: center; column-gap: .8rem; top: auto; bottom: calc(var(--alto-portada, 800px) - var(--alto-escena, 400px) + .45rem);
+  padding: .35rem .65rem; font-size: .74rem; line-height: 1.3;
+}
+.portada-a.pa-vertical .pa-luz-ahora { grid-area: luz; }
+.portada-a.pa-vertical .pa-otra { grid-area: otra; position: static; margin: 0 !important; padding: 0; background: none; }
+.portada-a.pa-vertical .pa-hora-mando { grid-area: mando; margin: 0; }
+
+/* movimiento reducido: sin obra ni viaje; la foto con el nombre ya puesto */
+.portada-a.pa-quieto { height: auto; min-height: var(--alto-portada, 800px); }
+.portada-a.pa-quieto .pa-escena { position: relative; }
+.portada-a.pa-quieto .pa-fondo, .portada-a.pa-quieto .pa-frente, .portada-a.pa-quieto .pa-nombre,
+.portada-a.pa-quieto .pa-texto, .portada-a.pa-quieto .pa-velo, .portada-a.pa-quieto .pa-hora { opacity: 1; transform: none; }
+.portada-a.pa-quieto .pa-dibujo, .portada-a.pa-quieto .pa-chevron, .portada-a.pa-quieto .pa-cartela { display: none; }
